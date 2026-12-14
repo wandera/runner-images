@@ -1,6 +1,6 @@
 build {
-  name = "ubuntu-24_04"
-  sources = var.sources
+  sources = var.cloud_provider == "aws" ? ["source.amazon-ebs.image"] : ["source.azure-arm.image"]
+  name    = "ubuntu-24_04"
 
   provisioner "shell" {
     execute_command = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
